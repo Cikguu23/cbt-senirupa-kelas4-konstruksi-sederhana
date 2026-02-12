@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBT Ulangan Seni Rupa - Membuat Konstruksi Sederhana</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&amp;family=Playfair+Display:wght@700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --bg-color: #1a1005;
+    --surface-color: #2a1f0a;
+    --text-color: #fff8e1;
+    --primary-color: #f59e0b;
+    --secondary-color: #ea580c;
+  }
+  html, body { height: 100%; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', sans-serif; background: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
+
+  .app-wrapper { width: 100%; min-height: 100%; display: flex; flex-direction: column; background: linear-gradient(135deg, #1a1005 0%, #2a1508 50%, #1a1005 100%); }
+
+  /* Animated Background */
+  .bg-shapes { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0; }
+  .bg-shapes .shape {
+    position: absolute; border: 2px solid rgba(245, 158, 11, 0.15);
+    animation: floatShape 20s infinite ease-in-out;
+  }
+  .shape.sq { width: 60px; height: 60px; top: 10%; left: 5%; animation-delay: 0s; }
+  .shape.tri { width: 0; height: 0; border: 30px solid transparent; border-bottom: 52px solid rgba(234, 88, 12, 0.12); top: 20%; right: 10%; animation-delay: -3s; }
+  .shape.circ { width: 50px; height: 50px; border-radius: 50%; top: 60%; left: 15%; animation-delay: -6s; }
+  .shape.rect { width: 80px; height: 40px; top: 40%; right: 20%; animation-delay: -9s; }
+  .shape.dia { width: 50px; height: 50px; transform: rotate(45deg); top: 75%; right: 5%; animation-delay: -12s; }
+  .shape.pent { width: 40px; height: 40px; border-radius: 5px; top: 30%; left: 50%; animation-delay: -15s; }
+
+  @keyframes floatShape {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+    25% { transform: translateY(-30px) rotate(90deg); opacity: 0.6; }
+    50% { transform: translateY(-15px) rotate(180deg); opacity: 0.3; }
+    75% { transform: translateY(-40px) rotate(270deg); opacity: 0.6; }
+  }
+
+  /* Construction Animation */
+  .construct-anim { position: relative; width: 280px; height: 220px; margin: 0 auto 20px; }
+  .building-block {
+    position: absolute; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 4px; opacity: 0;
+    animation: buildUp 3s infinite ease-in-out;
+  }
+  .bb1 { width: 120px; height: 20px; bottom: 0; left: 80px; animation-delay: 0s; }
+  .bb2 { width: 100px; height: 20px; bottom: 22px; left: 90px; animation-delay: 0.3s; }
+  .bb3 { width: 80px; height: 20px; bottom: 44px; left: 100px; animation-delay: 0.6s; }
+  .bb4 { width: 60px; height: 20px; bottom: 66px; left: 110px; animation-delay: 0.9s; }
+  .bb5 { width: 40px; height: 30px; bottom: 88px; left: 120px; animation-delay: 1.2s; border-radius: 4px 4px 0 0; }
+  .bb-roof { width: 0; height: 0; border-left: 70px solid transparent; border-right: 70px solid transparent; border-bottom: 40px solid var(--primary-color); bottom: 118px; left: 70px; animation-delay: 1.5s; background: none !important; border-radius: 0 !important; }
+  .bb-flag { width: 3px; height: 30px; background: var(--secondary-color); bottom: 158px; left: 139px; animation-delay: 1.8s; border-radius: 1px; }
+  .bb-flag::after { content: ''; position: absolute; top: 0; left: 3px; width: 20px; height: 12px; background: var(--primary-color); border-radius: 0 2px 2px 0; }
+
+  @keyframes buildUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    15% { opacity: 1; transform: translateY(0); }
+    85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+  }
+
+  /* Crane Animation */
+  .crane { position: absolute; top: 0; right: 20px; }
+  .crane-pole { width: 4px; height: 140px; background: #d97706; position: absolute; bottom: 0; right: 30px; }
+  .crane-arm { width: 80px; height: 4px; background: #d97706; position: absolute; top: 0; right: 0; }
+  .crane-cable { width: 2px; height: 60px; background: #fbbf24; position: absolute; top: 4px; right: 5px; animation: cableSwing 2s infinite ease-in-out; transform-origin: top; }
+  .crane-hook { width: 12px; height: 12px; border: 2px solid #fbbf24; border-top: none; border-radius: 0 0 6px 6px; position: absolute; bottom: -14px; left: -5px; }
+
+  @keyframes cableSwing {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  /* Gear Animation */
+  .gear-container { position: absolute; bottom: 10px; left: 10px; }
+  .gear {
+    width: 40px; height: 40px; border: 4px solid rgba(245, 158, 11, 0.4);
+    border-radius: 50%; position: relative;
+    animation: gearSpin 4s linear infinite;
+  }
+  .gear::before, .gear::after {
+    content: ''; position: absolute; background: rgba(245, 158, 11, 0.4);
+  }
+  .gear::before { width: 4px; height: 48px; top: -8px; left: 14px; }
+  .gear::after { width: 48px; height: 4px; top: 14px; left: -8px; }
+
+  @keyframes gearSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* Page transitions */
+  .page { display: none; width: 100%; animation: fadeSlideIn 0.5s ease-out; }
+  .page.active { display: flex; flex-direction: column; min-height: 100%; }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff; border: none; padding: 14px 40px; border-radius: 50px;
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px;
+    cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(245, 158, 11, 0.6); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-secondary {
+    background: transparent; color: var(--primary-color); border: 2px solid var(--primary-color);
+    padding: 12px 32px; border-radius: 50px; font-family: 'Poppins', sans-serif;
+    font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.3s ease;
+  }
+  .btn-secondary:hover { background: rgba(245, 158, 11, 0.1); transform: translateY(-2px); }
+
+  /* Cards */
+  .card {
+    background: linear-gradient(145deg, rgba(42, 31, 10, 0.9), rgba(30, 20, 5, 0.95));
+    border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 16px;
+    padding: 24px; transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+  .card:hover { border-color: rgba(245, 158, 11, 0.5); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(245, 158, 11, 0.15); }
+
+  /* Menu cards */
+  .menu-card {
+    cursor: pointer; text-align: center; padding: 32px 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .menu-icon { font-size: 48px; margin-bottom: 8px; }
+  .menu-title { font-size: 18px; font-weight: 700; color: var(--primary-color); }
+  .menu-desc { font-size: 13px; color: rgba(255, 248, 225, 0.6); }
+
+  /* Quiz */
+  .option-btn {
+    width: 100%; text-align: left; padding: 14px 20px; border-radius: 12px;
+    border: 2px solid rgba(245, 158, 11, 0.2); background: rgba(42, 31, 10, 0.6);
+    color: var(--text-color); font-family: 'Poppins', sans-serif; font-size: 14px;
+    cursor: pointer; transition: all 0.3s ease; display: flex; align-items: flex-start; gap: 12px;
+  }
+  .option-btn:hover { border-color: var(--primary-color); background: rgba(245, 158, 11, 0.08); }
+  .option-btn.selected { border-color: var(--primary-color); background: rgba(245, 158, 11, 0.15); box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
+  .option-btn.correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.15); }
+  .option-btn.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.15); }
+  .option-label { font-weight: 700; color: var(--primary-color); min-width: 24px; }
+
+  /* Progress bar */
+  .progress-bar { width: 100%; height: 6px; background: rgba(245, 158, 11, 0.15); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #ea580c); border-radius: 3px; transition: width 0.5s ease; }
+
+  /* Timer */
+  .timer-display { font-size: 20px; font-weight: 700; color: var(--primary-color); font-variant-numeric: tabular-nums; }
+
+  /* Leaderboard */
+  .rank-row {
+    display: flex; align-items: center; padding: 12px 16px; border-radius: 12px;
+    background: rgba(42, 31, 10, 0.5); border: 1px solid rgba(245, 158, 11, 0.1);
+    margin-bottom: 8px; transition: all 0.3s ease;
+  }
+  .rank-row:hover { border-color: rgba(245, 158, 11, 0.3); }
+  .rank-num { font-weight: 800; font-size: 18px; min-width: 36px; color: var(--primary-color); }
+  .rank-row.gold .rank-num { color: #fbbf24; }
+  .rank-row.silver .rank-num { color: #d1d5db; }
+  .rank-row.bronze .rank-num { color: #d97706; }
+
+  /* Footer */
+  .app-footer {
+    text-align: center; padding: 16px; margin-top: auto;
+    border-top: 1px solid rgba(245, 158, 11, 0.15);
+    font-size: 13px; color: rgba(255, 248, 225, 0.5);
+  }
+
+  /* Input styling */
+  .form-input {
+    width: 100%; padding: 14px 18px; border-radius: 12px;
+    border: 2px solid rgba(245, 158, 11, 0.2); background: rgba(42, 31, 10, 0.8);
+    color: var(--text-color); font-family: 'Poppins', sans-serif; font-size: 15px;
+    transition: all 0.3s ease; box-sizing: border-box;
+  }
+  .form-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 20px rgba(245, 158, 11, 0.2); }
+  .form-input::placeholder { color: rgba(255, 248, 225, 0.3); }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
+    background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+    padding: 12px 28px; border-radius: 50px; font-weight: 600; font-size: 14px;
+    z-index: 1000; transition: transform 0.4s ease; box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Materi styling */
+  .materi-section { padding: 16px; background: rgba(42, 31, 10, 0.5); border-radius: 12px; margin-bottom: 12px; border-left: 4px solid var(--primary-color); }
+  .materi-section h3 { color: var(--primary-color); margin: 0 0 8px; font-size: 16px; }
+  .materi-section p, .materi-section li { font-size: 14px; line-height: 1.7; color: rgba(255, 248, 225, 0.85); }
+
+  /* Certificate */
+  .cert-wrapper {
+    background: linear-gradient(135deg, #fef3c7, #fde68a, #fbbf24, #fde68a, #fef3c7);
+    border: 8px double #b45309; border-radius: 8px; padding: 40px; text-align: center;
+    position: relative; max-width: 600px; margin: 0 auto;
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.3), inset 0 0 60px rgba(180, 83, 9, 0.05);
+  }
+  .cert-wrapper::before {
+    content: ''; position: absolute; inset: 8px;
+    border: 2px solid #d97706; border-radius: 4px; pointer-events: none;
+  }
+  .cert-title { font-family: 'Playfair Display', serif; font-size: 32px; color: #78350f; font-weight: 900; margin-bottom: 4px; }
+  .cert-sub { font-size: 14px; color: #92400e; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; }
+  .cert-name { font-family: 'Playfair Display', serif; font-size: 28px; color: #78350f; font-weight: 800; border-bottom: 2px solid #d97706; display: inline-block; padding-bottom: 4px; margin: 10px 0; }
+  .cert-detail { font-size: 14px; color: #92400e; line-height: 1.8; }
+  .cert-score { font-size: 48px; font-weight: 900; color: #b45309; margin: 10px 0; }
+  .cert-giver { margin-top: 20px; font-size: 14px; color: #92400e; }
+  .cert-giver-name { font-family: 'Playfair Display', serif; font-size: 20px; color: #78350f; font-weight: 800; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(42, 31, 10, 0.3); }
+  ::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.3); border-radius: 3px; }
+
+  /* Stagger animations */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .loading-pulse { animation: pulse 1.5s infinite; }
+
+  /* Number nav for quiz */
+  .q-nav-btn {
+    width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.2);
+    background: rgba(42, 31, 10, 0.5); color: var(--text-color); font-size: 12px;
+    font-weight: 600; cursor: pointer; transition: all 0.2s ease; font-family: 'Poppins', sans-serif;
+  }
+  .q-nav-btn.answered { background: rgba(245, 158, 11, 0.3); border-color: var(--primary-color); }
+  .q-nav-btn.current { background: var(--primary-color); color: #1a1005; }
+  .q-nav-btn:hover { border-color: var(--primary-color); }
+
+  @media (max-width: 640px) {
+    .cert-wrapper { padding: 24px 16px; }
+    .cert-title { font-size: 24px; }
+    .cert-name { font-size: 22px; }
+    .cert-score { font-size: 36px; }
+  }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper" id="appWrapper"><!-- Background shapes -->
+   <div class="bg-shapes">
+    <div class="shape sq"></div>
+    <div class="shape tri"></div>
+    <div class="shape circ"></div>
+    <div class="shape rect"></div>
+    <div class="shape dia"></div>
+    <div class="shape pent"></div>
+   </div><!-- Toast notification -->
+   <div class="toast" id="toast"></div><!-- ========== PAGE: LANDING ========== -->
+   <div class="page active" id="pageLanding" style="justify-content: center; align-items: center; text-align: center; padding: 24px; position: relative; z-index: 1; flex: 1;">
+    <div style="max-width: 500px; width: 100%;">
+     <div class="construct-anim">
+      <div class="building-block bb1"></div>
+      <div class="building-block bb2"></div>
+      <div class="building-block bb3"></div>
+      <div class="building-block bb4"></div>
+      <div class="building-block bb5"></div>
+      <div class="building-block bb-roof"></div>
+      <div class="building-block bb-flag"></div>
+      <div class="crane">
+       <div class="crane-pole"></div>
+       <div class="crane-arm"></div>
+       <div class="crane-cable">
+        <div class="crane-hook"></div>
+       </div>
+      </div>
+      <div class="gear-container">
+       <div class="gear"></div>
+      </div>
+     </div>
+     <p style="font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: var(--secondary-color); margin-bottom: 8px;" id="landingKisi">KISI-KISI ULANGAN SENI RUPA</p>
+     <h1 style="font-family: 'Playfair Display', serif; font-size: clamp(28px, 6vw, 42px); margin: 0 0 8px; background: linear-gradient(135deg, #fbbf24, #ea580c); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" id="landingTitle">Membuat Konstruksi Sederhana</h1>
+     <p style="font-size: 14px; color: rgba(255,248,225,0.6); margin-bottom: 32px; line-height: 1.6;">Bentuk • Bangun • Komposisi • Miniatur</p><button class="btn-primary" onclick="showPage('pageLogin')" style="font-size: 17px; padding: 16px 48px;">🚀 Mulai Belajar</button>
+    </div>
+    <footer class="app-footer" style="position: absolute; bottom: 0; left: 0; right: 0;" id="footerLanding">
+     Kreator cikguujunid
+    </footer>
+   </div><!-- ========== PAGE: LOGIN ========== -->
+   <div class="page" id="pageLogin" style="justify-content: center; align-items: center; padding: 24px; position: relative; z-index: 1; flex: 1;">
+    <div class="card" style="max-width: 420px; width: 100%;">
+     <div style="text-align: center; margin-bottom: 24px;">
+      <div style="font-size: 48px; margin-bottom: 8px;">
+       🏗️
+      </div>
+      <h2 style="margin: 0; font-size: 22px; color: var(--primary-color);">Masuk</h2>
+      <p style="font-size: 13px; color: rgba(255,248,225,0.5); margin-top: 4px;">Isi data diri untuk memulai</p>
+     </div>
+     <form id="loginForm" onsubmit="handleLogin(event)">
+      <div style="margin-bottom: 16px;"><label for="studentName" style="font-size: 13px; font-weight: 600; color: var(--primary-color); margin-bottom: 6px; display: block;">Nama Siswa</label> <input type="text" id="studentName" class="form-input" placeholder="Masukkan nama lengkap" required>
+      </div>
+      <div style="margin-bottom: 24px;"><label for="schoolName" style="font-size: 13px; font-weight: 600; color: var(--primary-color); margin-bottom: 6px; display: block;">Asal Sekolah</label> <input type="text" id="schoolName" class="form-input" placeholder="Masukkan nama sekolah" required>
+      </div><button type="submit" class="btn-primary" style="width: 100%;">Masuk →</button>
+     </form>
+    </div>
+    <footer class="app-footer" style="position: absolute; bottom: 0; left: 0; right: 0;" id="footerLogin">
+     Kreator cikguujunid
+    </footer>
+   </div><!-- ========== PAGE: BERANDA ========== -->
+   <div class="page" id="pageBeranda" style="padding: 24px; position: relative; z-index: 1; flex: 1;">
+    <div style="max-width: 640px; margin: 0 auto; width: 100%;">
+     <header style="text-align: center; margin-bottom: 32px;">
+      <p style="font-size: 13px; color: rgba(255,248,225,0.5); margin-bottom: 4px;">Selamat datang,</p>
+      <h2 style="margin: 0; font-size: 22px; color: var(--primary-color);" id="welcomeName"></h2>
+      <p style="font-size: 12px; color: rgba(255,248,225,0.4); margin-top: 2px;" id="welcomeSchool"></p>
+     </header>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 24px;">
+      <div class="card menu-card" onclick="showPage('pageMateri')">
+       <div class="menu-icon">
+        📖
+       </div>
+       <div class="menu-title">
+        Materi
+       </div>
+       <div class="menu-desc">
+        Pelajari materi konstruksi sederhana
+       </div>
+      </div>
+      <div class="card menu-card" onclick="startQuiz()">
+       <div class="menu-icon">
+        📝
+       </div>
+       <div class="menu-title">
+        Quiz
+       </div>
+       <div class="menu-desc">
+        Uji pemahamanmu dengan 20 soal
+       </div>
+      </div>
+      <div class="card menu-card" onclick="showPage('pageRank')">
+       <div class="menu-icon">
+        🏆
+       </div>
+       <div class="menu-title">
+        Peringkat
+       </div>
+       <div class="menu-desc">
+        Lihat peringkat semua peserta
+       </div>
+      </div>
+     </div>
+    </div>
+    <footer class="app-footer" style="margin-top: auto;" id="footerBeranda">
+     Kreator cikguujunid
+    </footer>
+   </div><!-- ========== PAGE: MATERI ========== -->
+   <div class="page" id="pageMateri" style="padding: 24px; position: relative; z-index: 1; flex: 1;">
+    <div style="max-width: 640px; margin: 0 auto; width: 100%;">
+     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;"><button class="btn-secondary" onclick="showPage('pageBeranda')" style="padding: 8px 18px; font-size: 13px;">← Kembali</button>
+      <h2 style="margin: 0; font-size: 20px; color: var(--primary-color);">📖 Materi</h2>
+     </div>
+     <div class="materi-section">
+      <h3>🔷 Bentuk Benda</h3>
+      <p>Pada dasarnya bentuk benda dibedakan menjadi dua, yaitu <strong>simetris</strong> dan <strong>asimetris</strong>.</p>
+      <ul style="padding-left: 20px; margin-top: 8px;">
+       <li><strong>Simetris:</strong> Benda yang jika dibagi dua, kedua bagiannya identik dan bisa dikembalikan ke bentuk semula. Contoh: layangan, daun.</li>
+       <li><strong>Asimetris:</strong> Benda yang jika dibagi dua, tidak bisa kembali ke bentuk semula. Contoh: batu, gergaji.</li>
+      </ul>
+      <p style="margin-top: 8px;">Jika jarak antara bayangan dengan benda saling berbalik, maka benda tersebut termasuk benda <strong>simetris</strong>.</p>
+     </div>
+     <div class="materi-section">
+      <h3>📐 Bangun Datar &amp; Bangun Ruang</h3>
+      <p><strong>Bangun:</strong> Segala sesuatu yang memiliki dimensi panjang dan lebar.</p>
+      <p style="margin-top: 8px;"><strong>Bangun Ruang</strong> termasuk ke dalam bentuk tiga dimensi yang terdiri dari <strong>panjang, lebar, dan tinggi</strong>.</p>
+      <ul style="padding-left: 20px; margin-top: 8px;">
+       <li><strong>Bola:</strong> Hanya memiliki satu sisi dan tidak memiliki sudut.</li>
+       <li><strong>Prisma:</strong> Memiliki alas dan sisi tegak segitiga serta sisi tegaknya berbentuk persegi panjang.</li>
+       <li><strong>Kardus bekas</strong> berbentuk seperti bangun ruang <strong>kubus</strong>.</li>
+       <li><strong>Kaleng bekas</strong> berbentuk seperti bangun ruang <strong>tabung</strong>.</li>
+      </ul>
+     </div>
+     <div class="materi-section">
+      <h3>🎨 Komposisi</h3>
+      <p>Salah satu unsur seni rupa yang berkaitan dengan <strong>susunan objek</strong> dalam membuat karya seni disebut <strong>komposisi</strong>.</p>
+      <ul style="padding-left: 20px; margin-top: 8px;">
+       <li><strong>Kesatuan:</strong> Penyusunan benda yang saling berdekatan.</li>
+       <li><strong>Keseimbangan:</strong> Pengaturan unsur yang seimbang agar menimbulkan kesan nyaman.</li>
+       <li>Pengaturan unsur yang <strong>tidak seimbang</strong> menimbulkan kesan <strong>tidak nyaman</strong>.</li>
+       <li><strong>Keseimbangan simetris:</strong> Pengaturan unsur yang sama, baik bentuk maupun jumlahnya.</li>
+      </ul>
+     </div>
+     <div class="materi-section">
+      <h3>🏠 Miniatur Bangunan</h3>
+      <ul style="padding-left: 20px;">
+       <li><strong>Benda organik</strong> berasal dari alam (biji buah, bunga kering, akar-akaran).</li>
+       <li><strong>Benda anorganik</strong> contohnya: tutup botol.</li>
+       <li>Kriteria bahan miniatur: <strong>memiliki sisi dan sudut</strong>.</li>
+       <li>Bahan utama: <strong>kardus</strong>.</li>
+       <li>Alat pembuatan kastel: gunting, karton, stik bambu (<em>bukan bristol board</em>).</li>
+       <li>Tahap pembuatan: <strong>menempel</strong>.</li>
+       <li>Tahap terakhir: <strong>mewarnai</strong>.</li>
+      </ul>
+     </div>
+    </div>
+    <footer class="app-footer" style="margin-top: auto;" id="footerMateri">
+     Kreator cikguujunid
+    </footer>
+   </div><!-- ========== PAGE: QUIZ ========== -->
+   <div class="page" id="pageQuiz" style="padding: 24px; position: relative; z-index: 1; flex: 1;">
+    <div style="max-width: 640px; margin: 0 auto; width: 100%;"><!-- Quiz header -->
+     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+      <div><span style="font-size: 13px; color: rgba(255,248,225,0.5);">Soal </span> <span style="font-weight: 700; color: var(--primary-color);" id="qCurrent">1</span> <span style="font-size: 13px; color: rgba(255,248,225,0.5);"> / 20</span>
+      </div>
+      <div class="timer-display" id="timerDisplay">
+       ⏱ 00:00
+      </div>
+     </div>
+     <div class="progress-bar" style="margin-bottom: 20px;">
+      <div class="progress-fill" id="quizProgress" style="width: 5%;"></div>
+     </div><!-- Question number navigation -->
+     <div id="qNavContainer" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px;"></div><!-- Question -->
+     <div class="card" style="margin-bottom: 20px;">
+      <p style="font-size: 15px; line-height: 1.7; font-weight: 500;" id="questionText"></p>
+     </div><!-- Options -->
+     <div id="optionsContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;"></div><!-- Navigation -->
+     <div style="display: flex; justify-content: space-between; gap: 12px;"><button class="btn-secondary" id="btnPrev" onclick="navigateQuestion(-1)" style="flex: 1;">← Sebelumnya</button> <button class="btn-primary" id="btnNext" onclick="navigateQuestion(1)" style="flex: 1;">Selanjutnya →</button> <button class="btn-primary" id="btnFinish" onclick="finishQuiz()" style="flex: 1; display: none; background: linear-gradient(135deg, #22c55e, #16a34a);">✅ Selesai</button>
+     </div>
+    </div>
+    <footer class="app-footer" style="margin-top: auto;" id="footerQuiz">
+     Kreator cikguujunid
+    </footer>
+   </div><!-- ========== PAGE: RESULT ========== -->
+   <div class="page" id="pageResult" style="padding: 24px; position: relative; z-index: 1; flex: 1; align-items: center;">
+    <div style="max-width: 500px; margin: 0 auto; width: 100%; text-align: center;">
+     <div style="font-size: 64px; margin-bottom: 8px;" id="resultEmoji">
+      🎉
+     </div>
+     <h2 style="color: var(--primary-color); margin: 0 0 4px;" id="resultTitle">Hasil Quiz</h2>
+     <p style="font-size: 13px; color: rgba(255,248,225,0.5); margin-bottom: 20px;" id="resultSub"></p>
+     <div class="card" style="margin-bottom: 24px; padding: 32px;">
+      <div style="font-size: 56px; font-weight: 900; background: linear-gradient(135deg, #fbbf24, #ea580c); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" id="resultScore">
+       0
+      </div>
+      <p style="font-size: 14px; color: rgba(255,248,225,0.6);">Skor Kamu</p>
+      <div style="display: flex; justify-content: center; gap: 32px; margin-top: 16px;">
+       <div>
+        <div style="font-size: 24px; font-weight: 700; color: #22c55e;" id="resultCorrect">
+         0
+        </div>
+        <div style="font-size: 11px; color: rgba(255,248,225,0.4);">
+         Benar
+        </div>
+       </div>
+       <div>
+        <div style="font-size: 24px; font-weight: 700; color: #ef4444;" id="resultWrong">
+         0
+        </div>
+        <div style="font-size: 11px; color: rgba(255,248,225,0.4);">
+         Salah
+        </div>
+       </div>
+       <div>
+        <div style="font-size: 24px; font-weight: 700; color: var(--primary-color);" id="resultTime">
+         00:00
+        </div>
+        <div style="font-size: 11px; color: rgba(255,248,225,0.4);">
+         Waktu
+        </div>
+       </div>
+      </div>
+     </div>
+     <div style="display: flex; flex-direction: column; gap: 10px;"><button class="btn-primary" onclick="startQuiz()" style="width: 100%;">🔄 Ulangi Quiz</button> <button class="btn-secondary" onclick="showReview()" style="width: 100%;">📋 Lihat Pembahasan</button> <button class="btn-secondary" onclick="showCertificate()" style="width: 100%;">🏅 Cetak Sertifikat</button> <button class="btn-secondary" onclick="showPage('pageBeranda')" style="width: 100%;">🏠 Kembali ke Beranda</button>
+     </div>
+    </div>
+    <footer class="app-footer" style="margin-top: auto; width: 100%;" id="footerResult">
+     Kreator cikguujunid
+    </footer>
+   </div><!-- ========== PAGE: REVIEW ========== -->
+   <div class="page" id="pageReview" style="padding: 24px; position: relative; z-index: 1; flex: 1;">
+    <div style="max-width: 640px; margin: 0 auto; width: 100%;">
+     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;"><button class="btn-secondary" onclick="showPage('pageResult')" style="padding: 8px 18px; font-size: 13px;">← Kembali</button>
+      <h2 style="margin: 0; font-size: 20px; color: var(--primary-color);">📋 Pembahasan</h2>
+     </div>
+     <div id="reviewContainer"></div>
+    </div>
+    <footer class="app-footer" style="margin-top: auto;" id="footerReview">
+     Kreator cikguujunid
+    </footer>
+   </div><!-- ========== PAGE: CERTIFICATE ========== -->
+   <div class="page" id="pageCert" style="padding: 24px; position: relative; z-index: 1; flex: 1; align-items: center; justify-content: center;">
+    <div style="max-width: 650px; width: 100%;">
+     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;"><button class="btn-secondary" onclick="showPage('pageResult')" style="padding: 8px 18px; font-size: 13px;">← Kembali</button>
+      <h2 style="margin: 0; font-size: 20px; color: var(--primary-color);">🏅 Sertifikat</h2>
+     </div>
+     <div class="cert-wrapper" id="certContent">
+      <div style="font-size: 36px; margin-bottom: 8px;">
+       🏆
+      </div>
+      <div class="cert-title">
+       SERTIFIKAT
+      </div>
+      <div class="cert-sub">
+       Penghargaan Prestasi
+      </div>
+      <hr style="border: 1px solid #d97706; width: 60%; margin: 16px auto;">
+      <p class="cert-detail">Diberikan kepada:</p>
+      <div class="cert-name" id="certName"></div>
+      <p class="cert-detail" id="certSchool"></p>
+      <p class="cert-detail" style="margin-top: 12px;">Telah menyelesaikan Ulangan Harian Seni Rupa<br>
+       "Membuat Konstruksi Sederhana"</p>
+      <div class="cert-score" id="certScore">
+       0
+      </div>
+      <p class="cert-detail">poin dari 100</p>
+      <hr style="border: 1px solid #d97706; width: 40%; margin: 16px auto;">
+      <div class="cert-giver">
+       Diberikan oleh:
+      </div>
+      <div class="cert-giver-name">
+       cikguujunid
+      </div>
+      <p style="font-size: 12px; color: #92400e; margin-top: 4px;" id="certDate"></p>
+     </div>
+     <div style="text-align: center; margin-top: 16px;"><button class="btn-primary" onclick="printCertificate()">🖨️ Cetak Sertifikat</button>
+     </div>
+    </div>
+    <footer class="app-footer" style="margin-top: auto; width: 100%;" id="footerCert">
+     Kreator cikguujunid
+    </footer>
+   </div><!-- ========== PAGE: PERINGKAT ========== -->
+   <div class="page" id="pageRank" style="padding: 24px; position: relative; z-index: 1; flex: 1;">
+    <div style="max-width: 640px; margin: 0 auto; width: 100%;">
+     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;"><button class="btn-secondary" onclick="showPage('pageBeranda')" style="padding: 8px 18px; font-size: 13px;">← Kembali</button>
+      <h2 style="margin: 0; font-size: 20px; color: var(--primary-color);">🏆 Peringkat</h2>
+     </div>
+     <div id="rankContainer">
+      <p style="text-align: center; color: rgba(255,248,225,0.4); padding: 40px 0;">Belum ada data peringkat</p>
+     </div>
+    </div>
+    <footer class="app-footer" style="margin-top: auto;" id="footerRank">
+     Kreator cikguujunid
+    </footer>
+   </div>
+  </div>
+  <script>
+// ===== APP STATE =====
+let currentStudent = { name: '', school: '' };
+let allRecords = [];
+let quizQuestions = [];
+let userAnswers = [];
+let currentQ = 0;
+let timerInterval = null;
+let timerSeconds = 0;
+let quizFinished = false;
+
+// ===== QUESTIONS DATABASE =====
+const allQuestions = [
+  { id: 1, text: 'Pada dasarnya bentuk benda dibedakan menjadi dua, yaitu …', options: ['bangun datar dan segitiga', 'lingkaran dan segi empat', 'simetris dan asimetris', 'balok dan kubus'], correct: 2 },
+  { id: 2, text: 'Sebuah benda dibagi menjadi dua dan ketika disatukan benda tersebut tidak bisa kembali ke bentuk seperti awal. Jenis benda tersebut disebut …', options: ['segi empat', 'bola', 'simetris', 'asimetris'], correct: 3 },
+  { id: 3, text: 'Apabila jarak antara bayangan dengan benda saling berbalik, maka dipastikan benda tersebut termasuk benda …', options: ['simetris', 'asimetris', 'segi empat', 'lingkaran'], correct: 0 },
+  { id: 4, text: 'Segala sesuatu yang memiliki dimensi panjang dan lebar disebut …', options: ['bangun', 'bentuk', 'segi empat', 'lingkaran'], correct: 0 },
+  { id: 5, text: 'Benda-benda berikut yang termasuk benda asimetris, kecuali …', options: ['batu', 'gergaji', 'daun', 'layangan'], correct: 3 },
+  { id: 6, text: 'Bangun ruang termasuk ke dalam bentuk tiga dimensi yang terdiri dari …', options: ['panjang dan lebar', 'panjang dan tinggi', 'lebar dan tinggi', 'panjang, lebar, dan tinggi'], correct: 3 },
+  { id: 7, text: 'Bangun ruang yang hanya memiliki satu sisi dan tidak memiliki sudut adalah …', options: ['tabung', 'prisma', 'bola', 'kerucut'], correct: 2 },
+  { id: 8, text: 'Bentuk bangun ruang yang memiliki alas dan sisi tegak segitiga serta sisi tegaknya berbentuk persegi panjang disebut …', options: ['prisma', 'limas', 'kerucut', 'bola'], correct: 0 },
+  { id: 9, text: 'Salah satu unsur seni rupa yang berkaitan dengan susunan objek dalam membuat karya seni disebut …', options: ['besar kecil', 'gelap terang', 'komposisi', 'pengulangan'], correct: 2 },
+  { id: 10, text: 'Penyusunan benda-benda yang saling berdekatan dalam karya seni lukis bertujuan untuk memenuhi unsur komposisi berupa …', options: ['keseimbangan', 'kesatuan', 'proporsi', 'irama'], correct: 1 },
+  { id: 11, text: 'Pengaturan unsur yang tidak seimbang dalam karya seni rupa dapat menimbulkan kesan …', options: ['nyaman', 'tidak nyaman', 'kagum', 'pesona'], correct: 1 },
+  { id: 12, text: 'Pengaturan unsur yang sama, baik bentuk maupun jumlahnya dalam suatu karya seni akan menimbulkan keseimbangan …', options: ['simetris', 'sebagian', 'asimetris', 'radial'], correct: 0 },
+  { id: 13, text: 'Peralatan berikut yang bukan merupakan alat dan bahan pada pembuatan miniatur kastel adalah …', options: ['gunting', 'karton', 'bristol board', 'stik bambu'], correct: 2 },
+  { id: 14, text: 'Kardus bekas berbentuk seperti bangun ruang ….', options: ['kubus', 'tabung', 'limas', 'kerucut'], correct: 0 },
+  { id: 15, text: 'Kaleng bekas berbentuk seperti bangun ruang ….', options: ['kubus', 'tabung', 'limas', 'kerucut'], correct: 1 },
+  { id: 16, text: 'Benda organik dapat digunakan untuk membuat miniatur bangunan. Organik adalah benda-benda yang ….', options: ['berasal dari alam', 'terbuat dari plastik', 'berbahan dasar kertas', 'perlu proses pengolahan'], correct: 0 },
+  { id: 17, text: 'Contoh benda anorganik untuk membuat miniatur bangunan adalah ….', options: ['biji buah', 'bunga kering', 'tutup botol', 'akar-akaran'], correct: 2 },
+  { id: 18, text: 'Tidak semua benda dapat digunakan sebagai bahan pembuatan miniatur bangunan. Kriteria bahan yang dapat digunakan miniatur bangunan adalah ….', options: ['memiliki sisi dan sudut', 'memiliki bentuk dan luas', 'memiliki luas dan keliling', 'memiliki volume dan ruang'], correct: 0 },
+  { id: 19, text: 'Salah satu tahap pembuatan miniatur bangunan adalah ….', options: ['menggambar', 'mewarnai', 'membakar', 'menempel'], correct: 3 },
+  { id: 20, text: 'Tahap terakhir dari pembuatan miniatur bangunan adalah ….', options: ['mengeringkan', 'menempelkan', 'memotong', 'mewarnai'], correct: 3 },
+  { id: 21, text: 'Berikut ini bahan utama yang dapat digunakan untuk membuat miniatur bangunan adalah ….', options: ['kardus', 'kertas', 'lidi', 'plastik'], correct: 0 }
+];
+
+// ===== UTILITY FUNCTIONS =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(pageId);
+  if (page) page.classList.add('active');
+  if (pageId === 'pageRank') renderLeaderboard();
+}
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, '0');
+  const s = (sec % 60).toString().padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+// ===== LOGIN =====
+function handleLogin(e) {
+  e.preventDefault();
+  const name = document.getElementById('studentName').value.trim();
+  const school = document.getElementById('schoolName').value.trim();
+  if (!name || !school) { showToast('Harap isi semua data!'); return; }
+  currentStudent = { name, school };
+  document.getElementById('welcomeName').textContent = name;
+  document.getElementById('welcomeSchool').textContent = school;
+  showPage('pageBeranda');
+  showToast(`Selamat datang, ${name}! 🎉`);
+}
+
+// ===== QUIZ LOGIC =====
+function startQuiz() {
+  // Pick 20 random questions from 21
+  const shuffled = shuffleArray(allQuestions);
+  const selected = shuffled.slice(0, 20);
+
+  // For each question, shuffle the options and track correct answer
+  quizQuestions = selected.map(q => {
+    const labels = ['A', 'B', 'C', 'D'];
+    const optionIndices = [0, 1, 2, 3];
+    const shuffledIndices = shuffleArray(optionIndices);
+    const shuffledOptions = shuffledIndices.map(i => q.options[i]);
+    const newCorrect = shuffledIndices.indexOf(q.correct);
+    return {
+      ...q,
+      shuffledOptions,
+      shuffledLabels: labels,
+      correctShuffled: newCorrect
+    };
+  });
+
+  userAnswers = new Array(20).fill(-1);
+  currentQ = 0;
+  quizFinished = false;
+  timerSeconds = 0;
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    document.getElementById('timerDisplay').textContent = '⏱ ' + formatTime(timerSeconds);
+  }, 1000);
+
+  showPage('pageQuiz');
+  buildQuestionNav();
+  renderQuestion();
+}
+
+function buildQuestionNav() {
+  const container = document.getElementById('qNavContainer');
+  container.innerHTML = '';
+  for (let i = 0; i < 20; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'q-nav-btn';
+    btn.textContent = i + 1;
+    btn.dataset.idx = i;
+    btn.onclick = () => { currentQ = i; renderQuestion(); };
+    container.appendChild(btn);
+  }
+}
+
+function updateQuestionNav() {
+  const btns = document.querySelectorAll('.q-nav-btn');
+  btns.forEach((btn, i) => {
+    btn.classList.remove('current', 'answered');
+    if (i === currentQ) btn.classList.add('current');
+    else if (userAnswers[i] !== -1) btn.classList.add('answered');
+  });
+}
+
+function renderQuestion() {
+  const q = quizQuestions[currentQ];
+  document.getElementById('qCurrent').textContent = currentQ + 1;
+  document.getElementById('quizProgress').style.width = ((currentQ + 1) / 20 * 100) + '%';
+  document.getElementById('questionText').textContent = `${currentQ + 1}. ${q.text}`;
+
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  q.shuffledOptions.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (userAnswers[currentQ] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="option-label">${q.shuffledLabels[i]}.</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    container.appendChild(btn);
+  });
+
+  // Button visibility
+  document.getElementById('btnPrev').style.display = currentQ === 0 ? 'none' : 'block';
+  const allAnswered = userAnswers.every(a => a !== -1);
+  document.getElementById('btnNext').style.display = currentQ === 19 ? 'none' : 'block';
+  document.getElementById('btnFinish').style.display = currentQ === 19 ? 'block' : 'none';
+
+  updateQuestionNav();
+}
+
+function selectAnswer(idx) {
+  userAnswers[currentQ] = idx;
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((btn, i) => {
+    btn.classList.toggle('selected', i === idx);
+  });
+  updateQuestionNav();
+}
+
+function navigateQuestion(dir) {
+  const next = currentQ + dir;
+  if (next >= 0 && next < 20) {
+    currentQ = next;
+    renderQuestion();
+  }
+}
+
+async function finishQuiz() {
+  const unanswered = userAnswers.filter(a => a === -1).length;
+  if (unanswered > 0) {
+    showToast(`Masih ada ${unanswered} soal yang belum dijawab!`);
+    return;
+  }
+
+  quizFinished = true;
+  if (timerInterval) clearInterval(timerInterval);
+
+  // Calculate score
+  let correct = 0;
+  quizQuestions.forEach((q, i) => {
+    if (userAnswers[i] === q.correctShuffled) correct++;
+  });
+  const score = Math.round((correct / 20) * 100);
+  const wrong = 20 - correct;
+
+  // Display result
+  document.getElementById('resultScore').textContent = score;
+  document.getElementById('resultCorrect').textContent = correct;
+  document.getElementById('resultWrong').textContent = wrong;
+  document.getElementById('resultTime').textContent = formatTime(timerSeconds);
+
+  if (score >= 80) {
+    document.getElementById('resultEmoji').textContent = '🎉';
+    document.getElementById('resultTitle').textContent = 'Luar Biasa!';
+    document.getElementById('resultSub').textContent = 'Kamu menguasai materi ini dengan sangat baik!';
+  } else if (score >= 60) {
+    document.getElementById('resultEmoji').textContent = '👍';
+    document.getElementById('resultTitle').textContent = 'Bagus!';
+    document.getElementById('resultSub').textContent = 'Terus tingkatkan pemahamanmu!';
+  } else {
+    document.getElementById('resultEmoji').textContent = '💪';
+    document.getElementById('resultTitle').textContent = 'Tetap Semangat!';
+    document.getElementById('resultSub').textContent = 'Pelajari kembali materinya dan coba lagi!';
+  }
+
+  showPage('pageResult');
+
+  // Save to Data SDK
+  if (allRecords.length >= 999) {
+    showToast('Batas data tercapai (999)');
+    return;
+  }
+
+  const btnFinishEl = document.getElementById('btnFinish');
+  if (btnFinishEl) btnFinishEl.disabled = true;
+
+  const result = await window.dataSdk.create({
+    student_name: currentStudent.name,
+    school_name: currentStudent.school,
+    score: score,
+    correct_count: correct,
+    total_questions: 20,
+    completed_at: new Date().toISOString(),
+    time_taken: timerSeconds
+  });
+
+  if (btnFinishEl) btnFinishEl.disabled = false;
+
+  if (result.isOk) {
+    showToast('Hasil tersimpan! 📊');
+  } else {
+    showToast('Gagal menyimpan hasil');
+  }
+}
+
+// ===== REVIEW =====
+function showReview() {
+  const container = document.getElementById('reviewContainer');
+  container.innerHTML = '';
+  quizQuestions.forEach((q, i) => {
+    const isCorrect = userAnswers[i] === q.correctShuffled;
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.style.marginBottom = '12px';
+    div.style.borderLeft = `4px solid ${isCorrect ? '#22c55e' : '#ef4444'}`;
+
+    let optionsHTML = '';
+    q.shuffledOptions.forEach((opt, j) => {
+      let cls = '';
+      if (j === q.correctShuffled) cls = 'correct';
+      else if (j === userAnswers[i] && !isCorrect) cls = 'wrong';
+      optionsHTML += `<div class="option-btn ${cls}" style="cursor: default; margin-bottom: 6px;">
+        <span class="option-label">${q.shuffledLabels[j]}.</span><span>${opt}</span>
+        ${j === q.correctShuffled ? '<span style="margin-left:auto;color:#22c55e;font-size:12px;">✓ Benar</span>' : ''}
+        ${j === userAnswers[i] && !isCorrect ? '<span style="margin-left:auto;color:#ef4444;font-size:12px;">✗ Jawabanmu</span>' : ''}
+      </div>`;
+    });
+
+    div.innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <span style="font-size:20px;">${isCorrect ? '✅' : '❌'}</span>
+        <span style="font-size:13px;font-weight:600;color:${isCorrect ? '#22c55e' : '#ef4444'};">${isCorrect ? 'Benar' : 'Salah'}</span>
+      </div>
+      <p style="font-size:14px;line-height:1.6;margin-bottom:12px;font-weight:500;">${i + 1}. ${q.text}</p>
+      ${optionsHTML}
+    `;
+    container.appendChild(div);
+  });
+  showPage('pageReview');
+}
+
+// ===== CERTIFICATE =====
+function showCertificate() {
+  document.getElementById('certName').textContent = currentStudent.name;
+  document.getElementById('certSchool').textContent = currentStudent.school;
+  document.getElementById('certScore').textContent = document.getElementById('resultScore').textContent;
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+  showPage('pageCert');
+}
+
+function printCertificate() {
+  const certEl = document.getElementById('certContent');
+  const w = window.open('', '_blank');
+  if (!w) { showToast('Pop-up diblokir, izinkan pop-up untuk mencetak'); return; }
+  w.document.write(`<!DOCTYPE html><html><head><title>Sertifikat - ${currentStudent.name}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #f5f5f5; padding: 20px; }
+    .cert-wrapper { background: linear-gradient(135deg, #fef3c7, #fde68a, #fbbf24, #fde68a, #fef3c7); border: 8px double #b45309; border-radius: 8px; padding: 50px; text-align: center; position: relative; max-width: 700px; width: 100%; box-shadow: 0 0 30px rgba(251, 191, 36, 0.3), inset 0 0 60px rgba(180, 83, 9, 0.05); }
+    .cert-wrapper::before { content: ''; position: absolute; inset: 10px; border: 2px solid #d97706; border-radius: 4px; pointer-events: none; }
+    .cert-title { font-family: 'Playfair Display', serif; font-size: 38px; color: #78350f; font-weight: 900; margin-bottom: 4px; }
+    .cert-sub { font-size: 14px; color: #92400e; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; }
+    .cert-name { font-family: 'Playfair Display', serif; font-size: 32px; color: #78350f; font-weight: 800; border-bottom: 2px solid #d97706; display: inline-block; padding-bottom: 4px; margin: 12px 0; }
+    .cert-detail { font-size: 15px; color: #92400e; line-height: 1.8; }
+    .cert-score { font-size: 56px; font-weight: 900; color: #b45309; margin: 12px 0; }
+    .cert-giver { margin-top: 24px; font-size: 14px; color: #92400e; }
+    .cert-giver-name { font-family: 'Playfair Display', serif; font-size: 22px; color: #78350f; font-weight: 800; }
+    @media print { body { background: white; } }
+  </style></head><body>
+  <div class="cert-wrapper">
+    <div style="font-size:40px;margin-bottom:10px;">🏆</div>
+    <div class="cert-title">SERTIFIKAT</div>
+    <div class="cert-sub">Penghargaan Prestasi</div>
+    <hr style="border:1px solid #d97706;width:60%;margin:16px auto;">
+    <p class="cert-detail">Diberikan kepada:</p>
+    <div class="cert-name">${currentStudent.name}</div>
+    <p class="cert-detail">${currentStudent.school}</p>
+    <p class="cert-detail" style="margin-top:12px;">Telah menyelesaikan Ulangan Harian Seni Rupa<br>"Membuat Konstruksi Sederhana"</p>
+    <div class="cert-score">${document.getElementById('resultScore').textContent}</div>
+    <p class="cert-detail">poin dari 100</p>
+    <hr style="border:1px solid #d97706;width:40%;margin:16px auto;">
+    <div class="cert-giver">Diberikan oleh:</div>
+    <div class="cert-giver-name">cikguujunid</div>
+    <p style="font-size:12px;color:#92400e;margin-top:4px;">${new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+  </div>
+  <script>setTimeout(()=>window.print(),500)<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+// ===== LEADERBOARD =====
+function renderLeaderboard() {
+  const container = document.getElementById('rankContainer');
+  if (!allRecords || allRecords.length === 0) {
+    container.innerHTML = '<p style="text-align:center;color:rgba(255,248,225,0.4);padding:40px 0;">Belum ada data peringkat</p>';
+    return;
+  }
+
+  // Sort by score descending, then by time ascending
+  const sorted = [...allRecords].sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return (a.time_taken || 0) - (b.time_taken || 0);
+  });
+
+  const existingRows = new Map([...container.children].map(el => [el.dataset.rid, el]));
+  const fragment = document.createDocumentFragment();
+
+  sorted.forEach((rec, i) => {
+    const rid = rec.__backendId || `r${i}`;
+    let row = existingRows.get(rid);
+    const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
+    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '';
+    const dateStr = rec.completed_at ? new Date(rec.completed_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '';
+
+    if (!row || row.tagName !== 'DIV') {
+      row = document.createElement('div');
+      row.dataset.rid = rid;
+    }
+    row.className = `rank-row ${rankClass}`;
+    row.innerHTML = `
+      <div class="rank-num">${medal || (i + 1)}</div>
+      <div style="flex:1;margin-left:12px;">
+        <div style="font-weight:600;font-size:14px;">${rec.student_name || 'Anonim'}</div>
+        <div style="font-size:11px;color:rgba(255,248,225,0.4);">${rec.school_name || ''} • ${dateStr}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-weight:700;font-size:18px;color:var(--primary-color);">${rec.score}</div>
+        <div style="font-size:11px;color:rgba(255,248,225,0.4);">⏱ ${formatTime(rec.time_taken || 0)}</div>
+      </div>
+    `;
+    existingRows.delete(rid);
+    fragment.appendChild(row);
+  });
+
+  existingRows.forEach(el => el.remove());
+  container.innerHTML = '';
+  container.appendChild(fragment);
+}
+
+// ===== DATA SDK =====
+const dataHandler = {
+  onDataChanged(data) {
+    allRecords = data;
+    // Update leaderboard if visible
+    if (document.getElementById('pageRank').classList.contains('active')) {
+      renderLeaderboard();
+    }
+  }
+};
+
+// ===== ELEMENT SDK =====
+const defaultConfig = {
+  background_color: '#1a1005',
+  surface_color: '#2a1f0a',
+  text_color: '#fff8e1',
+  primary_color: '#f59e0b',
+  secondary_color: '#ea580c',
+  font_family: 'Poppins',
+  font_size: 15,
+  main_title: 'Membuat Konstruksi Sederhana',
+  sub_title: 'KISI-KISI ULANGAN SENI RUPA',
+  footer_text: 'Kreator cikguujunid'
+};
+
+function applyConfig(config) {
+  const bg = config.background_color || defaultConfig.background_color;
+  const surface = config.surface_color || defaultConfig.surface_color;
+  const text = config.text_color || defaultConfig.text_color;
+  const primary = config.primary_color || defaultConfig.primary_color;
+  const secondary = config.secondary_color || defaultConfig.secondary_color;
+  const font = config.font_family || defaultConfig.font_family;
+  const fontSize = config.font_size || defaultConfig.font_size;
+  const mainTitle = config.main_title || defaultConfig.main_title;
+  const subTitle = config.sub_title || defaultConfig.sub_title;
+  const footerText = config.footer_text || defaultConfig.footer_text;
+
+  document.documentElement.style.setProperty('--bg-color', bg);
+  document.documentElement.style.setProperty('--surface-color', surface);
+  document.documentElement.style.setProperty('--text-color', text);
+  document.documentElement.style.setProperty('--primary-color', primary);
+  document.documentElement.style.setProperty('--secondary-color', secondary);
+
+  const wrapper = document.getElementById('appWrapper');
+  if (wrapper) wrapper.style.background = `linear-gradient(135deg, ${bg} 0%, ${surface} 50%, ${bg} 100%)`;
+  document.body.style.color = text;
+  document.body.style.fontFamily = `${font}, Poppins, sans-serif`;
+  document.body.style.fontSize = `${fontSize}px`;
+
+  // Update titles
+  const landingTitle = document.getElementById('landingTitle');
+  if (landingTitle) {
+    landingTitle.textContent = mainTitle;
+    landingTitle.style.fontFamily = `'Playfair Display', ${font}, serif`;
+    landingTitle.style.fontSize = `${fontSize * 2.5}px`;
+  }
+  const landingKisi = document.getElementById('landingKisi');
+  if (landingKisi) {
+    landingKisi.textContent = subTitle;
+    landingKisi.style.color = secondary;
+    landingKisi.style.fontSize = `${fontSize * 0.85}px`;
+  }
+
+  // Update all footers
+  document.querySelectorAll('[id^="footer"]').forEach(el => {
+    el.textContent = footerText;
+    el.style.color = `${text}66`;
+    el.style.fontSize = `${fontSize * 0.85}px`;
+  });
+
+  // Primary buttons gradient
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    btn.style.background = `linear-gradient(135deg, ${primary}, ${secondary})`;
+  });
+
+  // Menu titles
+  document.querySelectorAll('.menu-title').forEach(el => {
+    el.style.color = primary;
+    el.style.fontSize = `${fontSize * 1.2}px`;
+  });
+
+  // Welcome text
+  const wn = document.getElementById('welcomeName');
+  if (wn) { wn.style.color = primary; wn.style.fontSize = `${fontSize * 1.45}px`; }
+
+  // Card borders
+  document.querySelectorAll('.card').forEach(el => {
+    el.style.borderColor = `${primary}33`;
+    el.style.background = `linear-gradient(145deg, ${surface}e6, ${bg}f2)`;
+  });
+
+  // Progress bar
+  const pf = document.getElementById('quizProgress');
+  if (pf) pf.style.background = `linear-gradient(90deg, ${primary}, ${secondary})`;
+
+  // Timer
+  const td = document.getElementById('timerDisplay');
+  if (td) { td.style.color = primary; td.style.fontSize = `${fontSize * 1.3}px`; }
+
+  // Question nav buttons
+  document.querySelectorAll('.q-nav-btn.current').forEach(el => {
+    el.style.background = primary;
+  });
+
+  // Shapes
+  document.querySelectorAll('.bg-shapes .shape').forEach(el => {
+    el.style.borderColor = `${primary}26`;
+  });
+
+  // Building blocks
+  document.querySelectorAll('.building-block').forEach(el => {
+    if (!el.classList.contains('bb-roof') && !el.classList.contains('bb-flag')) {
+      el.style.background = `linear-gradient(135deg, ${primary}, ${secondary})`;
+    }
+  });
+
+  // Materi section borders
+  document.querySelectorAll('.materi-section').forEach(el => {
+    el.style.borderLeftColor = primary;
+  });
+  document.querySelectorAll('.materi-section h3').forEach(el => {
+    el.style.color = primary;
+    el.style.fontSize = `${fontSize * 1.05}px`;
+  });
+}
+
+// Initialize SDKs
+(async function init() {
+  // Element SDK
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => { applyConfig(config); },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (v) => { config.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['sub_title', config.sub_title || defaultConfig.sub_title],
+        ['footer_text', config.footer_text || defaultConfig.footer_text]
+      ])
+    });
+  }
+
+  // Data SDK
+  if (window.dataSdk) {
+    const result = await window.dataSdk.init(dataHandler);
+    if (!result.isOk) {
+      console.error('Data SDK init failed');
+    }
+  }
+})();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ccb4062c777fd28',t:'MTc3MDg5MDU1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
